@@ -16,3 +16,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/metrics', function () {
+    return response("app_requests_total 123\n", 200)
+        ->header('Content-Type', 'text/plain; version=0.0.4');
+});
